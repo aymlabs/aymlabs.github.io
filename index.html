@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stridelight — Gamified walking rehabilitation, anywhere | aym</title>
+  <title>Stridelight: programmable, adaptive stepping practice | aym</title>
   <meta name="description"
-        content="Stridelight is a wearable laser-projection platform that turns prescribed walking into an engaging, goal-driven exercise — in hospital, in clinic, or at home. Seeking a U.S. Founding Clinical Partner.">
+        content="Worn on the chest, Stridelight projects visual cues that stay anchored to the floor. Sensors on both feet measure every step, so the cues can respond to the patient's movement.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,7 +104,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(242, 243, 244, .92);
+      background: var(--paper);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--rule);
     }
@@ -228,6 +228,10 @@
 
     .video-shell wistia-player {
       display: block;
+    }
+
+    .video-shell + .lede {
+      margin: 20px 0px 0px 0px;
     }
 
     /*
@@ -608,11 +612,11 @@
     <!-- ============ HERO ============ -->
     <div class="hero">
       <div class="wrap hero-copy">
-        <p class="eyebrow">A wearable platform for gamified walking</p>
-        <h1>A new way to engage patients in supervised walking</h1>
+        <p class="eyebrow">A wearable projection platform</p>
+        <h1>Programmable, adaptive stepping practice – wherever your patient walks</h1>
         <p class="lede">
-          Stridelight combines floor-stabilized projection with precise movement sensing, lighting, sound and scoring to
-          create responsive, goal-driven walking sessions.
+          Worn on the chest, Stridelight projects visual cues that stay anchored to the floor. Sensors on both feet
+          measure every step, so the cues can respond to the patient's movement.
         </p>
       </div>
 
@@ -632,6 +636,7 @@
               }
             </style> <wistia-player media-id="nbxme8zrc5" aspect="1.7777777777777777"></wistia-player>
           </div>
+          <p class="lede"></p>
         </div>
       </div>
     </div>
@@ -644,8 +649,12 @@
           We're still discovering the answer.
         </p>
         <p class="section-lede">
-          Different clinicians have already suggested applications ranging from stroke rehabilitation and Parkinson's
-          disease to pediatrics, orthopedic recovery and research.
+          Clinicians and researchers have already suggested applications ranging from stroke and Parkinson's disease to
+          pediatric and orthopedic rehabilitation.
+        </p>
+        <p class="section-lede">
+          Stridelight works on treadmills too: cues project onto the wall ahead or directly onto the belt, where they
+          automatically match its speed.
         </p>
         <p class="section-lede">
           We're curious which possibilities you see.
@@ -671,8 +680,7 @@
 
   <footer>
     <div class="wrap">
-      <span>© 2026 aym. Stridelight is an investigational prototype and is not currently a cleared or approved medical
-        device.</span>
+      <span>© 2026 aym. Stridelight is a prototype under development. It is not a cleared or approved medical device.</span>
       <!-- <span><a href="mailto:info@aymlabs.com">info@aymlabs.com</a></span> -->
     </div>
   </footer>
