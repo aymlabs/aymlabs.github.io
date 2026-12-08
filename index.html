@@ -35,6 +35,8 @@
       --rule: rgba(28, 31, 42, 0.14);
       --rule-strong: rgba(28, 31, 42, 0.4);
       --max: 1060px;
+      /* width of the reading column: hero copy, video and sections */
+      --col: 760px;
       --font-body: "Source Sans 3", "Source Sans Pro", -apple-system, "Segoe UI", sans-serif;
       --font-serif: "Merriweather", Georgia, "Times New Roman", serif;
       --font-logo: "Outfit", var(--font-body);
@@ -144,7 +146,7 @@
       color: #fff;
       background: var(--aym-blue);
       text-decoration: none;
-      padding: .8em 1.6em;
+      padding: .6em 1.4em;
       border: 1px solid var(--aym-blue);
       border-radius: 0;
     }
@@ -158,11 +160,11 @@
     /* ---------- hero ---------- */
     .hero {
       background: var(--paper);
-      padding: 64px 0 0;
+      padding: 48px 0 0;
     }
 
     .hero-copy {
-      max-width: 640px
+      max-width: calc(var(--col) + 48px)
     }
 
     .eyebrow {
@@ -175,7 +177,16 @@
       letter-spacing: .16em;
       text-transform: uppercase;
       color: var(--aym-blue);
+      text-wrap: balance;
       margin-bottom: 20px;
+    }
+
+    /* fit the eyebrow on one line on phones (down to 360px wide) */
+    @media (max-width:480px) {
+      .eyebrow {
+        font-size: .8125rem;
+        letter-spacing: .12em;
+      }
     }
 
     .eyebrow::before {
@@ -187,10 +198,12 @@
 
     h1 {
       font-family: var(--font-serif);
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      /* 2.5rem max keeps the headline to two lines in the desktop column */
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
       font-weight: 400;
       letter-spacing: -.01em;
       line-height: 1.08;
+      text-wrap: balance;
       margin-bottom: 24px
     }
 
@@ -198,7 +211,6 @@
       font-size: 1.25rem;
       line-height: 1.5;
       color: var(--ink-soft);
-      max-width: 640px;
       margin-bottom: 20px
     }
 
@@ -210,17 +222,19 @@
 
     /* keep the video the same width as the hero copy above it */
     .floor .wrap {
-      max-width: 688px;
+      max-width: calc(var(--col) + 48px);
     }
 
     .floor-lines {
       display: none;
     }
 
+    /* the script at the end of the page lowers max-width on short windows,
+       so the whole video stays in view on load */
     .video-shell {
       position: relative;
       z-index: 2;
-      margin: 0;
+      margin: 0 auto;
       background: #000;
       border-radius: 10px;
       overflow: hidden;
@@ -376,7 +390,7 @@
 
     /* keep section text in the same narrow column as the hero copy */
     section .wrap {
-      max-width: 688px;
+      max-width: calc(var(--col) + 48px);
       margin: 0 auto;
     }
 
@@ -384,7 +398,6 @@
       font-size: 1.25rem;
       line-height: 1.5;
       color: var(--ink-soft);
-      max-width: 640px;
       margin-bottom: 16px
     }
 
@@ -603,6 +616,7 @@
   <header>
     <div class="wrap nav">
       <a class="brand" href="#top">Stride<span>light</span><small>by aym</small></a>
+      <a class="cta" href="mailto:info@aymlabs.com">Contact</a>
       <!-- <a class="cta" href="https://calendly.com/YOUR-CALENDLY-NAME" target="_blank" rel="noopener">Book a call</a> -->
     </div>
   </header>
@@ -684,6 +698,23 @@
       <!-- <span><a href="mailto:info@aymlabs.com">info@aymlabs.com</a></span> -->
     </div>
   </footer>
+
+  <script>
+    // Keep the whole hero video in the window on load: when the window is too
+    // short for a full-width video, narrow it, but never below MIN pixels.
+    (function () {
+      var shell = document.querySelector('.video-shell');
+      var MIN = 520, GAP = 24;
+      function fit() {
+        var top = shell.getBoundingClientRect().top + window.scrollY;
+        var height = window.innerHeight - top - GAP;
+        shell.style.maxWidth = Math.max(MIN, height * 16 / 9) + 'px';
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      if (document.fonts) document.fonts.ready.then(fit);
+    })();
+  </script>
 
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
